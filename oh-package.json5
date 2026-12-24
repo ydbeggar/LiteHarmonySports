@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "轻鸿体育 —— watchOS 风格的体育比分、分类赛程与关注应用（LiteWearable，API 12 基线）",
+  "dependencies": {
+  },
+  "devDependencies": {
+  }
+}

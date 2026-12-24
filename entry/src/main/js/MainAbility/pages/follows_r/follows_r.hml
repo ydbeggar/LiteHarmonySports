@@ -1,0 +1,77 @@
+<stack class="root">
+    <stack class="stage" if="{{ready}}">
+        <div class="view"></div>
+
+        <stack class="corner-hot corner-left" onclick="onBack">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="/common/ic_back.png"></image>
+            </stack>
+        </stack>
+        <text class="nav-title">我的关注</text>
+        <stack class="corner-hot corner-right" onclick="onOpenGames">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="/common/ic_grid.png"></image>
+            </stack>
+        </stack>
+
+        <list class="follow-list" ref="followList">
+            <list-item class="follow-item" for="{{(index, item) in rows}}" style="height: {{item.rowH}}px;">
+                <stack class="note-row" if="{{item.isNoteRow}}">
+                    <text class="note-text">{{item.noteText}}</text>
+                </stack>
+
+                <stack class="section-row" if="{{item.isLabel}}">
+                    <text class="section-label">{{item.labelText}}</text>
+                    <text class="section-action">{{item.actionText}}</text>
+                </stack>
+
+                <stack class="team-box" if="{{item.isTeamRow}}">
+                    <stack class="team-card">
+                        <stack class="team-mono">
+                            <text class="team-mono-text">{{item.mono}}</text>
+                        </stack>
+                        <text class="team-name">{{item.name}}</text>
+                        <text class="team-sub">{{item.sub}}</text>
+                        <stack class="cancel-team-hot" onclick="onCancelTeam(index)">
+                            <text class="cancel-team-text">取消</text>
+                        </stack>
+                    </stack>
+                </stack>
+
+                <stack class="event-wrap" if="{{item.showEventCard}}">
+                    <stack class="event-card follow-card" style="background-color: {{item.cardBg}};" onclick="onOpenEvent(index)">
+                        <text class="card-meta" style="color: {{item.metaColor}};">{{item.metaText}}</text>
+                        <text class="card-status" style="color: {{item.statusColor}};">{{item.statusText}}</text>
+                        <stack class="race-lines" if="{{item.isRace}}">
+                            <text class="race-line1">{{item.line1}}</text>
+                            <text class="race-line2">{{item.line2}}</text>
+                        </stack>
+                        <stack class="team-rows" if="{{item.isTeamCard}}">
+                            <text class="card-home" style="color: {{item.homeColor}};">{{item.homeName}}</text>
+                            <text class="card-hscore">{{item.homeScore}}</text>
+                            <text class="card-away" style="color: {{item.awayColor}};">{{item.awayName}}</text>
+                            <text class="card-ascore">{{item.awayScore}}</text>
+                        </stack>
+                    </stack>
+                    <stack class="cancel-event-hot" onclick="onCancelEvent(index)">
+                        <text class="cancel-event-text">取消</text>
+                    </stack>
+                </stack>
+
+                <stack class="onboard-card" if="{{item.isFocusRow}}" onclick="onOnboardTap(index)">
+                    <text class="onboard-title">{{item.onboardTitle}}</text>
+                    <text class="onboard-action">{{item.onboardAction}}</text>
+                    <text class="onboard-sub">{{item.onboardSub}}</text>
+                </stack>
+            </list-item>
+            <list-item class="tail-item">
+                <div class="tail"></div>
+            </list-item>
+        </list>
+
+        <image class="shader" src="/common/shader.png"></image>
+        <stack class="toast-box" if="{{toastOn}}" onclick="onToastTap">
+            <text class="toast-text">{{toastText}}</text>
+        </stack>
+    </stack>
+</stack>

@@ -1,0 +1,35 @@
+<stack class="root" onswipe="onSwipe" ontouchstart="onTouchStart" ontouchend="onTouchEnd">
+    <stack class="stage" if="{{ready}}">
+        <div class="view"></div>
+
+        <stack class="corner-hot back-button" onclick="onBack">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="/common/ic_back.png"></image>
+            </stack>
+        </stack>
+        <text class="nav-title">设置</text>
+
+        <text class="group-label alert-label">比分提醒</text>
+        <stack class="seg aon-btn" style="background-color: {{aOnBg}};" onclick="onAlertOn">
+            <text class="seg-text" style="color: {{aOnColor}};">开</text>
+        </stack>
+        <stack class="seg aoff-btn" style="background-color: {{aOffBg}};" onclick="onAlertOff">
+            <text class="seg-text" style="color: {{aOffColor}};">关</text>
+        </stack>
+
+        <text class="group-label keep-label">屏幕常亮</text>
+        <stack class="seg kon-btn" style="background-color: {{kOnBg}};" onclick="onKeepOn">
+            <text class="seg-text" style="color: {{kOnColor}};">开</text>
+        </stack>
+        <stack class="seg koff-btn" style="background-color: {{kOffBg}};" onclick="onKeepOff">
+            <text class="seg-text" style="color: {{kOffColor}};">关</text>
+        </stack>
+
+        <text class="version-text">{{versionText}}</text>
+        <text class="author-text">作者：豚鼠</text>
+        <text class="hint-text">比分提醒仅在应用打开时生效</text>
+        <text class="decl-text decl1">赛事数据来自腾讯体育与 ESPN</text>
+        <text class="decl-text decl2">比分与赛程可能有延迟，仅供参考</text>
+        <text class="decl-text decl3">不构成任何投注或决策建议</text>
+    </stack>
+</stack>

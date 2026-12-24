@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "MainAbility_desc",
+      "value": "轻鸿体育"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "轻鸿体育"
+    },
+    {
+      "name": "app_name",
+      "value": "轻鸿体育"
+    },
+    {
+      "name": "app_desc",
+      "value": "体育赛事比分与关注"
+    },
+    {
+      "name": "reqPermissions",
+      "value": "获取体育赛事比分"
+    }
+  ]
+}

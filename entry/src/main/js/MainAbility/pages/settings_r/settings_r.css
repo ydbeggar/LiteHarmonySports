@@ -1,0 +1,27 @@
+.root { background-color: #000000; width: 466px; height: 466px; }
+.stage { width: 466px; height: 466px; }
+.view { width: 466px; height: 466px; background-color: #000000; }
+
+.corner-hot { background-color: transparent; width: 84px; height: 84px; }
+.back-button { left: 66px; top: 66px; }
+.corner-disc { background-color: rgba(255, 255, 255, 0.095); left: 8px; top: 8px; width: 68px; height: 68px; border-radius: 34px; }
+.corner-icon { left: 16px; top: 16px; width: 36px; height: 36px; }
+.nav-title { color: #FFFFFF; left: 133px; top: 24px; width: 200px; height: 42px; font-size: 34px; line-height: 42px; text-align: center; }
+
+.group-label { color: #FFFFFF; left: 84px; width: 118px; height: 28px; font-size: 22px; line-height: 28px; }
+.alert-label { top: 162px; }
+.keep-label { top: 226px; }
+.seg { width: 68px; height: 44px; border-radius: 22px; }
+.seg-text { left: 0px; top: 9px; width: 68px; height: 26px; font-size: 19px; line-height: 26px; text-align: center; }
+.aon-btn { left: 206px; top: 154px; }
+.aoff-btn { left: 280px; top: 154px; }
+.kon-btn { left: 206px; top: 218px; }
+.koff-btn { left: 280px; top: 218px; }
+
+.version-text { color: #FFFFFF; left: 113px; top: 278px; width: 240px; height: 24px; font-size: 18px; line-height: 24px; text-align: center; }
+.author-text { color: #B3B3B8; left: 113px; top: 302px; width: 240px; height: 24px; font-size: 17px; line-height: 24px; text-align: center; }
+.hint-text { color: #8E8E93; left: 113px; top: 326px; width: 240px; height: 22px; font-size: 17px; line-height: 22px; text-align: center; }
+.decl-text { color: #8C8C8C; left: 103px; width: 260px; height: 22px; font-size: 16px; line-height: 22px; text-align: center; }
+.decl1 { top: 352px; }
+.decl2 { top: 374px; }
+.decl3 { top: 396px; }

@@ -1,0 +1,66 @@
+<stack class="root">
+    <stack class="stage" if="{{ready}}">
+        <div class="view"></div>
+
+        <stack class="corner-hot corner-left" onclick="onOpenGames">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="/common/ic_grid.png"></image>
+            </stack>
+        </stack>
+        <text class="nav-title">轻鸿体育</text>
+        <stack class="corner-hot corner-right" onclick="onOpenSettings">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="/common/ic_settings.png"></image>
+            </stack>
+        </stack>
+        <stack class="status-hot" onclick="onStatusTap">
+            <text class="status-text">{{statusText}}</text>
+        </stack>
+
+        <list class="main-list" ref="mainList">
+            <list-item class="feed-item" for="{{(index, item) in feed}}" style="height: {{item.rowH}}px;">
+                <stack class="card-box" if="{{item.showEventCard}}">
+                    <stack class="event-card" style="background-color: {{item.cardBg}};" onclick="onFeedTap(index)">
+                        <text class="card-meta" style="color: {{item.metaColor}};">{{item.metaText}}</text>
+                        <text class="card-status" style="color: {{item.statusColor}};">{{item.statusText}}</text>
+                        <stack class="race-lines" if="{{item.isRace}}">
+                            <text class="race-line1">{{item.line1}}</text>
+                            <text class="race-line2">{{item.line2}}</text>
+                        </stack>
+                        <stack class="team-rows" if="{{item.isTeamCard}}">
+                            <text class="card-home" style="color: {{item.homeColor}};">{{item.homeName}}</text>
+                            <text class="card-hscore">{{item.homeScore}}</text>
+                            <text class="card-away" style="color: {{item.awayColor}};">{{item.awayName}}</text>
+                            <text class="card-ascore">{{item.awayScore}}</text>
+                        </stack>
+                    </stack>
+                </stack>
+
+                <stack class="section-row" if="{{item.isLabel}}" onclick="onFeedTap(index)">
+                    <text class="section-label">{{item.labelText}}</text>
+                    <text class="section-action">{{item.actionText}}</text>
+                </stack>
+
+                <stack class="onboard-card" if="{{item.isFocusRow}}" onclick="onFeedTap(index)">
+                    <text class="onboard-title">{{item.onboardTitle}}</text>
+                    <text class="onboard-action">{{item.onboardAction}}</text>
+                    <text class="onboard-sub">{{item.onboardSub}}</text>
+                </stack>
+
+                <stack class="empty-card" if="{{item.isEmptyRow}}" onclick="onFeedTap(index)">
+                    <text class="empty-title">{{item.emptyTitle}}</text>
+                    <text class="empty-sub">{{item.emptySub}}</text>
+                    <text class="empty-action">{{item.emptyAction}}</text>
+                </stack>
+            </list-item>
+            <list-item class="tail-item">
+                <div class="tail"></div>
+            </list-item>
+        </list>
+
+        <image class="shader" src="/common/shader_r.png"></image>
+        <stack class="alert-banner" if="{{alertOn}}" onclick="onAlertTap">
+            <text class="alert-text">{{alertText}}</text>
+        </stack>
+    </stack>
+</stack>

@@ -1,0 +1,52 @@
+.root { background-color: #000000; width: 408px; height: 480px; }
+.stage { width: 408px; height: 480px; }
+.view { width: 408px; height: 480px; background-color: #000000; }
+
+/* 顶部导航（FIT 5 Pro 70px 角落按钮） */
+.corner-hot { width: 84px; height: 84px; }
+.corner-left { left: 21px; top: 15px; }
+.corner-right { left: 302px; top: 15px; }
+.corner-disc { left: 7px; top: 7px; width: 70px; height: 70px; border-radius: 35px; background-color: rgba(255, 255, 255, 0.095); }
+.corner-icon { left: 15px; top: 15px; width: 40px; height: 40px; }
+.nav-title { color: #FFFFFF; left: 94px; top: 18px; width: 220px; height: 44px; font-size: 34px; line-height: 44px; text-align: center; }
+.status-hot { left: 94px; top: 66px; width: 220px; height: 34px; }
+.status-text { color: #B3B3B8; left: 0px; top: 2px; width: 220px; height: 30px; font-size: 19px; line-height: 30px; text-align: center; }
+
+/* 关注动态 + 今日赛事列表 */
+.main-list { left: 16px; top: 104px; width: 376px; height: 332px; }
+.feed-item { width: 376px; }
+.tail-item { width: 376px; height: 96px; }
+.tail { width: 376px; height: 96px; }
+
+.card-box { width: 376px; height: 114px; }
+.event-card { left: 0px; top: 0px; width: 376px; height: 108px; border-radius: 24px; background-color: #1C1C1E; }
+.card-meta { left: 18px; top: 8px; width: 250px; height: 28px; font-size: 22px; line-height: 28px; color: #B3B3B8; }
+.card-status { left: 272px; top: 8px; width: 86px; height: 28px; font-size: 22px; line-height: 28px; text-align: right; color: #8E8E93; }
+
+.team-rows { left: 0px; top: 0px; width: 376px; height: 108px; }
+.card-home { left: 18px; top: 38px; width: 278px; height: 31px; font-size: 27px; line-height: 31px; color: #FFFFFF; }
+.card-away { left: 18px; top: 69px; width: 278px; height: 31px; font-size: 27px; line-height: 31px; color: #FFFFFF; }
+.card-hscore { left: 302px; top: 36px; width: 56px; height: 35px; font-size: 30px; line-height: 35px; text-align: right; color: #FFFFFF; }
+.card-ascore { left: 302px; top: 67px; width: 56px; height: 35px; font-size: 30px; line-height: 35px; text-align: right; color: #FFFFFF; }
+
+.race-lines { left: 0px; top: 0px; width: 376px; height: 108px; }
+.race-line1 { left: 18px; top: 40px; width: 340px; height: 30px; font-size: 25px; line-height: 30px; color: #FFFFFF; }
+.race-line2 { left: 18px; top: 72px; width: 340px; height: 30px; font-size: 23px; line-height: 30px; color: #B3B3B8; }
+
+.section-row { width: 376px; height: 34px; }
+.section-label { left: 12px; top: 3px; width: 244px; height: 28px; font-size: 24px; line-height: 28px; color: #B3B3B8; }
+.section-action { left: 264px; top: 4px; width: 100px; height: 28px; font-size: 23px; line-height: 28px; text-align: right; color: #3CD3FE; }
+
+.onboard-card { width: 376px; height: 100px; border-radius: 24px; background-color: #10263A; margin-bottom: 8px; }
+.onboard-title { left: 20px; top: 12px; width: 248px; height: 34px; font-size: 26px; line-height: 34px; color: #FFFFFF; }
+.onboard-action { left: 268px; top: 14px; width: 88px; height: 30px; font-size: 23px; line-height: 30px; text-align: right; color: #3CD3FE; }
+.onboard-sub { left: 20px; top: 52px; width: 336px; height: 30px; font-size: 22px; line-height: 30px; color: #B3B3B8; }
+
+.empty-card { width: 376px; height: 150px; border-radius: 24px; background-color: #141416; margin-bottom: 8px; }
+.empty-title { left: 20px; top: 24px; width: 336px; height: 36px; font-size: 27px; line-height: 36px; text-align: center; color: #FFFFFF; }
+.empty-sub { left: 20px; top: 66px; width: 336px; height: 30px; font-size: 23px; line-height: 30px; text-align: center; color: #B3B3B8; }
+.empty-action { left: 20px; top: 104px; width: 336px; height: 32px; font-size: 23px; line-height: 32px; text-align: center; color: #3CD3FE; }
+
+.shader { left: 0px; top: 432px; width: 408px; height: 48px; }
+.alert-banner { left: 28px; top: 150px; width: 352px; height: 46px; border-radius: 23px; background-color: #0A84FF; }
+.alert-text { left: 14px; top: 8px; width: 324px; height: 30px; font-size: 21px; line-height: 30px; text-align: center; color: #FFFFFF; }

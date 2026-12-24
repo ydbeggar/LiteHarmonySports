@@ -1,0 +1,47 @@
+.root { background-color: #000000; width: 408px; height: 480px; }
+.stage { width: 408px; height: 480px; }
+.view { width: 408px; height: 480px; background-color: #000000; }
+
+.corner-hot { width: 84px; height: 84px; background-color: transparent; }
+.corner-left { left: 21px; top: 15px; }
+.corner-right { left: 302px; top: 15px; }
+.corner-disc { left: 7px; top: 7px; width: 70px; height: 70px; border-radius: 35px; background-color: rgba(255, 255, 255, 0.095); }
+.corner-icon { left: 15px; top: 15px; width: 40px; height: 40px; }
+.nav-title { color: #FFFFFF; left: 94px; top: 18px; width: 220px; height: 44px; font-size: 34px; line-height: 44px; text-align: center; }
+
+.tab-item { top: 104px; width: 56px; height: 44px; border-radius: 22px; background-color: rgba(255, 255, 255, 0.095); }
+.tab-text { left: 0px; top: 8px; width: 56px; height: 28px; font-size: 21px; line-height: 28px; text-align: center; color: #B3B3B8; }
+
+.date-bar { left: 28px; top: 156px; width: 352px; height: 64px; border-radius: 20px; background-color: #1C1C1E; }
+.arrow-hot { top: 0px; width: 60px; height: 64px; background-color: transparent; }
+.arrow-left { left: 0px; }
+.arrow-right { left: 292px; }
+.arrow-icon { left: 16px; top: 18px; width: 28px; height: 28px; }
+.date-center { left: 60px; top: 0px; width: 232px; height: 64px; background-color: transparent; }
+.date-main { left: 0px; top: 7px; width: 232px; height: 30px; font-size: 24px; line-height: 30px; text-align: center; color: #FFFFFF; }
+.date-sub { left: 0px; top: 37px; width: 232px; height: 24px; font-size: 20px; line-height: 24px; text-align: center; color: #B3B3B8; }
+
+.games-list { left: 16px; top: 230px; width: 376px; height: 200px; }
+.game-item { width: 376px; background-color: transparent; }
+.tail-item { width: 376px; height: 84px; }
+.tail { width: 376px; height: 84px; background-color: transparent; }
+
+.card-box { width: 376px; height: 100px; background-color: transparent; }
+.event-card { left: 0px; top: 0px; width: 376px; height: 92px; border-radius: 22px; background-color: #1C1C1E; }
+.card-meta { left: 18px; top: 8px; width: 250px; height: 26px; font-size: 21px; line-height: 26px; color: #B3B3B8; }
+.card-status { left: 272px; top: 8px; width: 86px; height: 26px; font-size: 21px; line-height: 26px; text-align: right; color: #8E8E93; }
+.team-rows { left: 0px; top: 0px; width: 376px; height: 92px; background-color: transparent; }
+.card-home { left: 18px; top: 37px; width: 282px; height: 28px; font-size: 25px; line-height: 28px; color: #FFFFFF; }
+.card-away { left: 18px; top: 64px; width: 282px; height: 28px; font-size: 25px; line-height: 28px; color: #FFFFFF; }
+.card-hscore { left: 304px; top: 34px; width: 54px; height: 34px; font-size: 29px; line-height: 34px; text-align: right; color: #FFFFFF; }
+.card-ascore { left: 304px; top: 61px; width: 54px; height: 34px; font-size: 29px; line-height: 34px; text-align: right; color: #FFFFFF; }
+.race-lines { left: 0px; top: 0px; width: 376px; height: 92px; background-color: transparent; }
+.race-line1 { left: 18px; top: 39px; width: 342px; height: 26px; font-size: 24px; line-height: 26px; color: #FFFFFF; }
+.race-line2 { left: 18px; top: 64px; width: 342px; height: 26px; font-size: 22px; line-height: 26px; color: #B3B3B8; }
+
+.empty-card { width: 376px; height: 150px; border-radius: 22px; background-color: #141416; }
+.empty-title { left: 20px; top: 26px; width: 336px; height: 34px; font-size: 26px; line-height: 34px; text-align: center; color: #FFFFFF; }
+.empty-sub { left: 20px; top: 66px; width: 336px; height: 28px; font-size: 22px; line-height: 28px; text-align: center; color: #B3B3B8; }
+.empty-action { left: 20px; top: 104px; width: 336px; height: 30px; font-size: 22px; line-height: 30px; text-align: center; color: #3CD3FE; }
+
+.shader { left: 0px; top: 432px; width: 408px; height: 48px; }

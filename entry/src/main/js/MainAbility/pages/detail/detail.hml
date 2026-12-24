@@ -1,0 +1,119 @@
+<stack class="root" onswipe="onSwipe" ontouchstart="onTouchStart" ontouchend="onTouchEnd">
+    <stack class="stage" if="{{ready}}">
+        <div class="view"></div>
+
+        <swiper class="detail-swiper" vertical="true" loop="false" duration="180" indicator="false"
+                index="{{detailPage}}" ref="detailSwiper" onchange="onDetailChange">
+            <!-- 第 1 页：赛事概况 -->
+            <stack class="detail-page">
+                <text class="page-meta">{{metaText}}</text>
+
+                <stack class="match-block" if="{{showMatch}}">
+                    <stack class="side-circle circle-home">
+                        <text class="mono-text" style="color: {{homeColor}};">{{homeMono}}</text>
+                    </stack>
+                    <stack class="side-circle circle-away">
+                        <text class="mono-text" style="color: {{awayColor}};">{{awayMono}}</text>
+                    </stack>
+                    <text class="score-home" style="color: {{homeColor}};">{{homeScore}}</text>
+                    <text class="score-colon">:</text>
+                    <text class="score-away" style="color: {{awayColor}};">{{awayScore}}</text>
+                    <text class="hero-name hero-name-home" style="color: {{homeColor}};">{{homeName}}</text>
+                    <text class="hero-name hero-name-away" style="color: {{awayColor}};">{{awayName}}</text>
+                    <stack class="follow-chip chip-home" if="{{showTeamFollow}}" style="background-color: {{homeFollowBg}};" onclick="onHomeTeamTap">
+                        <text class="follow-text" style="color: {{homeFollowColor}};">{{homeFollowText}}</text>
+                    </stack>
+                    <stack class="follow-chip chip-away" if="{{showTeamFollow}}" style="background-color: {{awayFollowBg}};" onclick="onAwayTeamTap">
+                        <text class="follow-text" style="color: {{awayFollowColor}};">{{awayFollowText}}</text>
+                    </stack>
+                    <text class="summary-line">{{summaryLine}}</text>
+                    <text class="swipe-hint">上滑查看数据与事件</text>
+                </stack>
+
+                <stack class="race-block" if="{{isRace}}">
+                    <text class="race-name">{{raceName}}</text>
+                    <text class="race-note1">{{raceNote1}}</text>
+                    <text class="race-note2">{{raceNote2}}</text>
+                    <text class="summary-line">{{summaryLine}}</text>
+                    <text class="swipe-hint">上滑查看正赛成绩与比赛周末</text>
+                </stack>
+            </stack>
+
+            <!-- 第 2 页：数据 / 盘分 / 正赛成绩 -->
+            <stack class="detail-page">
+                <text class="page-head">{{statTitle}}</text>
+                <stack class="rows-area" if="{{statHasRows}}">
+                    <list class="rows-list" ref="statList">
+                        <list-item class="row-item" for="{{(index, item2) in statRows}}" style="height: {{item2.rowH}}px;">
+                            <stack class="row-label-box" if="{{item2.showLabel}}">
+                                <text class="row-label" style="color: {{item2.labelColor}};">{{item2.text}}</text>
+                            </stack>
+                            <stack class="data-row" if="{{item2.showData}}">
+                                <text class="row-left" style="left: {{item2.leftX}}px; width: {{item2.leftW}}px; color: {{item2.leftColor}};">{{item2.left}}</text>
+                                <text class="row-mid" style="left: {{item2.midX}}px; width: {{item2.midW}}px; color: {{item2.midColor}};">{{item2.mid}}</text>
+                                <text class="row-right" style="left: {{item2.rightX}}px; width: {{item2.rightW}}px; color: {{item2.rightColor}};">{{item2.right}}</text>
+                            </stack>
+                        </list-item>
+                        <list-item class="row-tail-item">
+                            <div class="row-tail"></div>
+                        </list-item>
+                    </list>
+                </stack>
+                <stack class="stat-empty" if="{{statEmpty}}">
+                    <text class="stat-hint">{{statHint}}</text>
+                    <text class="stat-action" if="{{statShowAction}}" onclick="onStatRetry">{{statAction}}</text>
+                </stack>
+            </stack>
+
+            <!-- 第 3 页：事件与阵容 / 球员数据 / 比赛周末 -->
+            <stack class="detail-page">
+                <text class="page-head">{{moreTitle}}</text>
+                <stack class="rows-area">
+                    <list class="rows-list" ref="moreList">
+                        <list-item class="row-item" for="{{(index, item3) in moreRows}}" style="height: {{item3.rowH}}px;">
+                            <stack class="row-label-box" if="{{item3.showLabel}}">
+                                <text class="row-label" style="color: {{item3.labelColor}};">{{item3.text}}</text>
+                            </stack>
+                            <stack class="data-row" if="{{item3.showData}}">
+                                <text class="row-left" style="left: {{item3.leftX}}px; width: {{item3.leftW}}px; color: {{item3.leftColor}};">{{item3.left}}</text>
+                                <text class="row-mid" style="left: {{item3.midX}}px; width: {{item3.midW}}px; color: {{item3.midColor}};">{{item3.mid}}</text>
+                                <text class="row-right" style="left: {{item3.rightX}}px; width: {{item3.rightW}}px; color: {{item3.rightColor}};">{{item3.right}}</text>
+                            </stack>
+                        </list-item>
+                        <list-item class="row-tail-item">
+                            <div class="row-tail"></div>
+                        </list-item>
+                    </list>
+                </stack>
+            </stack>
+        </swiper>
+
+        <!-- 共享导航（覆盖在 swiper 之上） -->
+        <stack class="corner-hot corner-left" onclick="onBack">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="/common/ic_back.png"></image>
+            </stack>
+        </stack>
+        <text class="nav-title">{{titleText}}</text>
+        <text class="nav-status" style="color: {{statusColor}};">{{statusText}}</text>
+        <stack class="corner-hot corner-right" onclick="onToggleEvent">
+            <stack class="corner-disc">
+                <image class="corner-icon" src="{{starIcon}}"></image>
+            </stack>
+        </stack>
+
+        <!-- 翻页指示点 -->
+        <div class="dot dot0" style="background-color: {{dot0Bg}};"></div>
+        <div class="dot dot1" style="background-color: {{dot1Bg}};"></div>
+        <div class="dot dot2" style="background-color: {{dot2Bg}};"></div>
+
+        <stack class="blank-card" if="{{showBlank}}">
+            <text class="blank-title">暂无赛事信息</text>
+            <text class="blank-sub">请返回赛程重新选择</text>
+        </stack>
+
+        <stack class="toast-box" if="{{toastOn}}" onclick="onToastTap">
+            <text class="toast-text">{{toastText}}</text>
+        </stack>
+    </stack>
+</stack>

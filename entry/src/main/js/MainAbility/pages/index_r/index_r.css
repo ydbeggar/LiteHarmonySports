@@ -1,0 +1,52 @@
+.root { background-color: #000000; width: 466px; height: 466px; }
+.stage { width: 466px; height: 466px; }
+.view { width: 466px; height: 466px; background-color: #000000; }
+
+/* 顶部导航（GT 466 圆屏） */
+.corner-hot { width: 84px; height: 84px; }
+.corner-left { left: 66px; top: 66px; }
+.corner-right { left: 316px; top: 66px; }
+.corner-disc { left: 8px; top: 8px; width: 68px; height: 68px; border-radius: 34px; background-color: rgba(255, 255, 255, 0.095); }
+.corner-icon { left: 16px; top: 16px; width: 36px; height: 36px; }
+.nav-title { color: #FFFFFF; left: 133px; top: 24px; width: 200px; height: 42px; font-size: 34px; line-height: 42px; text-align: center; }
+.status-hot { left: 148px; top: 112px; width: 170px; height: 30px; }
+.status-text { color: #B3B3B8; left: 0px; top: 0px; width: 170px; height: 30px; font-size: 20px; line-height: 30px; text-align: center; }
+
+/* 关注动态 + 今日赛事列表 */
+.main-list { left: 73px; top: 146px; width: 320px; height: 244px; }
+.feed-item { width: 320px; }
+.tail-item { width: 320px; height: 76px; }
+.tail { width: 320px; height: 76px; }
+
+.card-box { width: 320px; height: 110px; }
+.event-card { left: 0px; top: 0px; width: 320px; height: 104px; border-radius: 24px; background-color: #1C1C1E; }
+.card-meta { left: 16px; top: 8px; width: 214px; height: 26px; font-size: 21px; line-height: 26px; color: #B3B3B8; }
+.card-status { left: 230px; top: 8px; width: 74px; height: 26px; font-size: 21px; line-height: 26px; text-align: right; color: #8E8E93; }
+
+.team-rows { left: 0px; top: 0px; width: 320px; height: 104px; }
+.card-home { left: 16px; top: 36px; width: 230px; height: 30px; font-size: 26px; line-height: 30px; color: #FFFFFF; }
+.card-away { left: 16px; top: 66px; width: 230px; height: 30px; font-size: 26px; line-height: 30px; color: #FFFFFF; }
+.card-hscore { left: 252px; top: 34px; width: 52px; height: 34px; font-size: 29px; line-height: 34px; text-align: right; color: #FFFFFF; }
+.card-ascore { left: 252px; top: 64px; width: 52px; height: 34px; font-size: 29px; line-height: 34px; text-align: right; color: #FFFFFF; }
+
+.race-lines { left: 0px; top: 0px; width: 320px; height: 104px; }
+.race-line1 { left: 16px; top: 38px; width: 288px; height: 28px; font-size: 24px; line-height: 28px; color: #FFFFFF; }
+.race-line2 { left: 16px; top: 68px; width: 288px; height: 28px; font-size: 22px; line-height: 28px; color: #B3B3B8; }
+
+.section-row { width: 320px; height: 34px; }
+.section-label { left: 8px; top: 3px; width: 222px; height: 28px; font-size: 23px; line-height: 28px; color: #B3B3B8; }
+.section-action { left: 232px; top: 4px; width: 88px; height: 26px; font-size: 21px; line-height: 26px; text-align: right; color: #3CD3FE; }
+
+.onboard-card { width: 320px; height: 100px; border-radius: 24px; background-color: #10263A; margin-bottom: 8px; }
+.onboard-title { left: 16px; top: 12px; width: 218px; height: 32px; font-size: 25px; line-height: 32px; color: #FFFFFF; }
+.onboard-action { left: 236px; top: 14px; width: 68px; height: 28px; font-size: 21px; line-height: 28px; text-align: right; color: #3CD3FE; }
+.onboard-sub { left: 16px; top: 52px; width: 288px; height: 28px; font-size: 21px; line-height: 28px; color: #B3B3B8; }
+
+.empty-card { width: 320px; height: 140px; border-radius: 24px; background-color: #141416; margin-bottom: 8px; }
+.empty-title { left: 12px; top: 22px; width: 296px; height: 34px; font-size: 25px; line-height: 34px; text-align: center; color: #FFFFFF; }
+.empty-sub { left: 12px; top: 62px; width: 296px; height: 28px; font-size: 21px; line-height: 28px; text-align: center; color: #B3B3B8; }
+.empty-action { left: 12px; top: 98px; width: 296px; height: 30px; font-size: 22px; line-height: 30px; text-align: center; color: #3CD3FE; }
+
+.shader { left: 0px; top: 390px; width: 466px; height: 48px; }
+.alert-banner { left: 83px; top: 154px; width: 300px; height: 42px; border-radius: 21px; background-color: #0A84FF; }
+.alert-text { left: 12px; top: 6px; width: 276px; height: 30px; font-size: 20px; line-height: 30px; text-align: center; color: #FFFFFF; }

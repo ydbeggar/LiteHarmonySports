@@ -1,0 +1,69 @@
+.root { background-color: #000000; width: 466px; height: 466px; }
+.stage { width: 466px; height: 466px; }
+.view { width: 466px; height: 466px; background-color: #000000; }
+
+.detail-swiper { left: 0px; top: 148px; width: 466px; height: 236px; }
+.detail-page { width: 466px; height: 236px; background-color: transparent; }
+
+/* 顶部共享导航（GT 466 圆屏） */
+.corner-hot { width: 84px; height: 84px; background-color: transparent; }
+.corner-left { left: 66px; top: 66px; }
+.corner-right { left: 316px; top: 66px; }
+.corner-disc { left: 8px; top: 8px; width: 68px; height: 68px; border-radius: 34px; background-color: rgba(255, 255, 255, 0.095); }
+.corner-icon { left: 16px; top: 16px; width: 36px; height: 36px; }
+.nav-title { left: 133px; top: 16px; width: 200px; height: 38px; font-size: 30px; line-height: 38px; text-align: center; color: #FFFFFF; }
+.nav-status { left: 153px; top: 54px; width: 160px; height: 24px; font-size: 20px; line-height: 24px; text-align: center; color: #8E8E93; }
+.dot { width: 7px; height: 7px; border-radius: 4px; top: 124px; }
+.dot0 { left: 219px; }
+.dot1 { left: 230px; }
+.dot2 { left: 241px; }
+
+/* 第 1 页：概况 */
+.match-block { left: 0px; top: 0px; width: 466px; height: 236px; background-color: transparent; }
+.page-meta { left: 73px; top: 0px; width: 320px; height: 24px; font-size: 20px; line-height: 24px; text-align: center; color: #B3B3B8; }
+.side-circle { width: 44px; height: 44px; border-radius: 22px; background-color: #2C2C2E; }
+.circle-home { left: 80px; top: 34px; }
+.circle-away { left: 336px; top: 34px; }
+.mono-text { left: 0px; top: 8px; width: 44px; height: 28px; font-size: 21px; line-height: 28px; text-align: center; color: #FFFFFF; }
+.score-home { left: 126px; top: 36px; width: 76px; height: 44px; font-size: 38px; line-height: 44px; text-align: right; color: #FFFFFF; }
+.score-colon { left: 202px; top: 42px; width: 38px; height: 34px; font-size: 30px; line-height: 34px; text-align: center; color: #8E8E93; }
+.score-away { left: 240px; top: 36px; width: 76px; height: 44px; font-size: 38px; line-height: 44px; text-align: left; color: #FFFFFF; }
+.hero-name { top: 80px; width: 150px; height: 26px; font-size: 18px; line-height: 26px; text-align: center; color: #FFFFFF; }
+.hero-name-home { left: 35px; }
+.hero-name-away { left: 281px; }
+.follow-chip { top: 114px; width: 150px; height: 34px; border-radius: 17px; background-color: rgba(255, 255, 255, 0.095); }
+.chip-home { left: 73px; }
+.chip-away { left: 243px; }
+.follow-text { left: 0px; top: 5px; width: 150px; height: 24px; font-size: 19px; line-height: 24px; text-align: center; color: #FFFFFF; }
+.summary-line { left: 73px; top: 158px; width: 320px; height: 24px; font-size: 19px; line-height: 24px; text-align: center; color: #B3B3B8; }
+.swipe-hint { left: 73px; top: 190px; width: 320px; height: 22px; font-size: 18px; line-height: 22px; text-align: center; color: #8E8E93; }
+
+.race-block { left: 0px; top: 0px; width: 466px; height: 236px; background-color: transparent; }
+.race-name { left: 73px; top: 30px; width: 320px; height: 34px; font-size: 26px; line-height: 34px; text-align: center; color: #FFFFFF; }
+.race-note1 { left: 73px; top: 78px; width: 320px; height: 26px; font-size: 20px; line-height: 26px; text-align: center; color: #B3B3B8; }
+.race-note2 { left: 73px; top: 108px; width: 320px; height: 24px; font-size: 19px; line-height: 24px; text-align: center; color: #8E8E93; }
+
+/* 第 2/3 页：数据列表 */
+.page-head { left: 80px; top: 0px; width: 306px; height: 30px; font-size: 22px; line-height: 30px; color: #FFFFFF; }
+.rows-area { left: 80px; top: 32px; width: 306px; height: 198px; border-radius: 18px; background-color: #141416; }
+.rows-list { left: 0px; top: 4px; width: 306px; height: 190px; }
+.row-item { width: 306px; background-color: transparent; }
+.row-tail-item { width: 306px; height: 16px; }
+.row-tail { width: 306px; height: 16px; background-color: transparent; }
+.row-label-box { width: 306px; height: 32px; background-color: transparent; }
+.row-label { left: 8px; top: 5px; width: 290px; height: 24px; font-size: 19px; line-height: 24px; color: #8E8E93; }
+.data-row { width: 306px; height: 33px; background-color: transparent; }
+.row-left { top: 4px; height: 25px; font-size: 19px; line-height: 25px; color: #B3B3B8; }
+.row-mid { top: 4px; height: 25px; font-size: 19px; line-height: 25px; text-align: center; color: #FFFFFF; }
+.row-right { top: 4px; height: 25px; font-size: 19px; line-height: 25px; text-align: right; color: #FFFFFF; }
+
+.stat-empty { left: 80px; top: 66px; width: 306px; height: 120px; border-radius: 20px; background-color: #141416; }
+.stat-hint { left: 12px; top: 30px; width: 282px; height: 28px; font-size: 20px; line-height: 28px; text-align: center; color: #B3B3B8; }
+.stat-action { left: 12px; top: 72px; width: 282px; height: 28px; font-size: 20px; line-height: 28px; text-align: center; color: #3CD3FE; }
+
+.blank-card { left: 98px; top: 168px; width: 270px; height: 132px; border-radius: 22px; background-color: #141416; }
+.blank-title { left: 12px; top: 30px; width: 246px; height: 32px; font-size: 24px; line-height: 32px; text-align: center; color: #FFFFFF; }
+.blank-sub { left: 12px; top: 72px; width: 246px; height: 26px; font-size: 20px; line-height: 26px; text-align: center; color: #B3B3B8; }
+
+.toast-box { left: 83px; top: 160px; width: 300px; height: 42px; border-radius: 21px; background-color: #0A84FF; }
+.toast-text { left: 12px; top: 6px; width: 276px; height: 30px; font-size: 20px; line-height: 30px; text-align: center; color: #FFFFFF; }
