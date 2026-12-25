@@ -282,7 +282,7 @@ function fetchStat(ev, done) {
         done(null, code || 'network');
       }
     }
-  }, 12000, QQ_HEADERS);
+  }, 10000, QQ_HEADERS);
   return true;
 }
 

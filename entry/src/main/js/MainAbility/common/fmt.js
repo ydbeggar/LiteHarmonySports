@@ -7,7 +7,7 @@ var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'
 
 function pad2(n) {
   var v = Number(n) || 0;
-  return v < 10 ? '0' + String(v) : String(v);
+  return (v < 10 ? '0' : '') + v;
 }
 
 function isDigits(s) {
@@ -64,30 +64,10 @@ function timeLabel(d) {
   return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
 }
 
-/** 本地时间字符串 "YYYY-MM-DD HH:mm:ss" → { key, time, ts } */
-function parseLocal(text) {
+function parseParts(text) {
   var s = String(text || '');
   if (s.length < 16) {
     return null;
-  }
-  var y = Number(s.substring(0, 4));
-  var m = Number(s.substring(5, 7));
-  var d = Number(s.substring(8, 10));
-  var hh = Number(s.substring(11, 13));
-  var mm = Number(s.substring(14, 16));
-  var ss = s.length >= 19 ? Number(s.substring(17, 19)) : 0;
-  if (!isFinite(y) || !isFinite(m) || !isFinite(d)) {
-    return null;
-  }
-  var dt = new Date(y, m - 1, d, hh || 0, mm || 0, ss || 0);
-  return { key: keyOfDate(dt), time: pad2(hh || 0) + ':' + pad2(mm || 0), ts: dt.getTime() };
-}
-
-/** ISO 8601（Z 或 ±HH:MM）→ 毫秒时间戳；无需依赖引擎的 Date 字符串解析。 */
-function parseIsoMs(text) {
-  var s = String(text || '');
-  if (s.length < 16) {
-    return 0;
   }
   var y = Number(s.substring(0, 4));
   var mo = Number(s.substring(5, 7));
@@ -96,10 +76,29 @@ function parseIsoMs(text) {
   var mm = Number(s.substring(14, 16));
   var ss = s.length >= 19 ? Number(s.substring(17, 19)) : 0;
   if (!isFinite(y) || !isFinite(mo) || !isFinite(d)) {
+    return null;
+  }
+  return { s: s, y: y, mo: mo, d: d, hh: hh || 0, mm: mm || 0, ss: ss || 0 };
+}
+
+/** 本地时间字符串 "YYYY-MM-DD HH:mm:ss" → { key, time, ts } */
+function parseLocal(text) {
+  var p = parseParts(text);
+  if (!p) {
+    return null;
+  }
+  var dt = new Date(p.y, p.mo - 1, p.d, p.hh, p.mm, p.ss);
+  return { key: keyOfDate(dt), time: pad2(p.hh) + ':' + pad2(p.mm), ts: dt.getTime() };
+}
+
+/** ISO 8601（Z 或 ±HH:MM）→ 毫秒时间戳；无需依赖引擎的 Date 字符串解析。 */
+function parseIsoMs(text) {
+  var p = parseParts(text);
+  if (!p) {
     return 0;
   }
-  var ms = Date.UTC(y, mo - 1, d, hh || 0, mm || 0, ss || 0);
-  var tail = s.substring(19);
+  var ms = Date.UTC(p.y, p.mo - 1, p.d, p.hh, p.mm, p.ss);
+  var tail = p.s.substring(19);
   if (tail.indexOf('+') === 0 || tail.indexOf('-') === 0) {
     var sign = tail.charAt(0) === '-' ? -1 : 1;
     var oh = Number(tail.substring(1, 3));
@@ -124,15 +123,19 @@ function localDateTime(iso) {
   return localParts(ms);
 }
 
+function isWs(c) {
+  return c === 32 || c === 9 || c === 10 || c === 13;
+}
+
 /** 逐字符去首尾空白（Lite 引擎不支持正则字面量）。 */
 function trimBlank(s) {
   var t = s === null || s === undefined ? '' : String(s);
   var a = 0;
   var b = t.length;
-  while (a < b && (t.charCodeAt(a) === 32 || t.charCodeAt(a) === 9 || t.charCodeAt(a) === 10 || t.charCodeAt(a) === 13)) {
+  while (a < b && isWs(t.charCodeAt(a))) {
     a += 1;
   }
-  while (b > a && (t.charCodeAt(b - 1) === 32 || t.charCodeAt(b - 1) === 9 || t.charCodeAt(b - 1) === 10 || t.charCodeAt(b - 1) === 13)) {
+  while (b > a && isWs(t.charCodeAt(b - 1))) {
     b -= 1;
   }
   return t.substring(a, b);

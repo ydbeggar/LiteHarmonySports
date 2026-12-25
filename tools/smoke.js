@@ -236,8 +236,8 @@ const Gesture = common('gesture');
   const app = fs.readFileSync(path.join(ROOT, 'AppScope', 'app.json5'), 'utf8');
   has(app, '"bundleName": "com.liteharmony.sports"', 'app.json5 包名');
   has(app, '"vendor": "liteharmony"', 'app.json5 vendor');
-  has(app, '"versionName": "1.0.1"', 'app.json5 versionName');
-  has(app, '"versionCode": 1001', 'app.json5 versionCode');
+  has(app, '"versionName": "1.1.0"', 'app.json5 versionName');
+  has(app, '"versionCode": 1100', 'app.json5 versionCode');
   const cfgText = fs.readFileSync(path.join(ROOT, 'entry', 'src', 'main', 'config.json'), 'utf8');
   const cfg = JSON.parse(cfgText);
   const cfgPages = cfg.module.js[0].pages;
@@ -251,7 +251,13 @@ const Gesture = common('gesture');
   check(cfg.module.distroFilter.screenWindow.value.indexOf('408*480') >= 0 && cfg.module.distroFilter.screenWindow.value.indexOf('466*466') >= 0, 'distroFilter 分辨率含 408×480 与 466×466');
   eq(cfg.module.reqPermissions[0].name, 'ohos.permission.INTERNET', 'INTERNET 权限');
   eq(cfg.app.bundleName, 'com.liteharmony.sports', 'config bundleName');
-  eq(cfg.app.version.code, 1001, 'config versionCode');
+  eq(cfg.app.version.code, 1100, 'config versionCode');
+  eq(cfg.app.version.name, '1.1.0', 'config versionName');
+  eq(cfg.app.apiVersion.compatible, 40000010, 'config API 基线 compatible=10');
+  eq(cfg.app.apiVersion.target, 40000010, 'config API 基线 target=10');
+  const bpExample = fs.readFileSync(path.join(ROOT, 'build-profile.example.json5'), 'utf8');
+  has(bpExample, '"targetSdkVersion": "4.0.0(10)"', 'build-profile.example targetSdkVersion API10');
+  has(bpExample, '"compatibleSdkVersion": "4.0.0(10)"', 'build-profile.example compatibleSdkVersion API10');
 
   const strings = fs.readFileSync(path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'element', 'string.json'), 'utf8');
   has(strings, '轻鸿体育', '应用显示名');
@@ -485,6 +491,8 @@ let F1_DEFAULT = null;
 
   has(Sports.urlQQList(8, '2026-12-24'), 'columnId=8', 'QQ 赛程 URL columnId');
   has(Sports.urlQQList(8, '2026-12-24'), 'today=2026-12-24', 'QQ 赛程 URL today');
+  has(Sports.urlQQList(8, '2026-12-24'), 'startTime=2026-12-24&endTime=2026-12-24', 'QQ 赛程 URL 仅查询单日（低 fetch 性能优化）');
+  check(Sports.urlQQList(8, '2026-12-24').indexOf('2026-12-23') < 0 && Sports.urlQQList(8, '2026-12-24').indexOf('2026-12-25') < 0, 'QQ 赛程 URL 不含相邻日期');
   has(Sports.urlQQStat('8:31094456'), 'mid=8%3A31094456', 'QQ 统计 URL mid');
   has(Sports.urlEspn('tennis/atp', '2026-12-24', true), 'dates=20261224', 'ESPN 带日期 URL');
   check(Sports.urlEspn('racing/f1', '2026-12-24', false).indexOf('dates=') < 0, 'ESPN 默认 URL 不带 dates');
@@ -980,6 +988,33 @@ function installSportsFetch() {
   vm._settings.alert = false;
   vm.refreshCycle(false);
   eq(vm.alertOn, false, '关闭提醒后不弹');
+  // 低 fetch 性能：轮询间隔自适应（有直播 60s，其余 180s）
+  const nowMs = new Date().getTime();
+  const savedEvents = vm._events;
+  vm._events = [{ status: 'live', ts: nowMs }];
+  eq(vm.startAuto(), 60000, '有进行中赛事 60s 轮询');
+  vm._events = [{ status: 'pre', ts: nowMs + 600000 }];
+  eq(vm.startAuto(), 180000, '未开赛赛事 180s 轮询');
+  vm._events = [{ status: 'pre', ts: nowMs + 3600000 }];
+  eq(vm.startAuto(), 180000, '远离开赛仍 180s 轮询');
+  vm._events = [{ status: 'post', ts: nowMs - 3600000 }];
+  eq(vm.startAuto(), 180000, '全部完赛 180s 轮询');
+  vm._events = savedEvents;
+  // 单轮总预算 15s：超出后不再发起后续源，立即收尾
+  const homeHandler = fetchHandler;
+  fetchCalls.length = 0;
+  let budgetFirst = true;
+  fetchHandler = function (options) {
+    if (budgetFirst) {
+      budgetFirst = false;
+      vm._cycleStart = new Date().getTime() - 15000;
+    }
+    homeHandler(options);
+  };
+  vm.refreshCycle(false);
+  eq(fetchCalls.length, 1, '首页单轮预算耗尽仅抓 1 个源');
+  eq(vm._fetching, false, '首页预算截断后收尾');
+  fetchHandler = homeHandler;
   vm.onDestroy();
 })();
 
@@ -1043,6 +1078,23 @@ function installSportsFetch() {
   eq(mocks['@system.router'].history.pop(), 'pages/detail_r/detail_r', '圆屏分类点卡片进圆屏详情');
   vm.onBack();
   eq(mocks['@system.router'].history.pop(), 'pages/index_r/index_r', '圆屏分类返回圆屏首页');
+  // 单轮总预算 20s：超出后立即收尾，保留已到数据并记失败
+  vm.onTabTap(0);
+  fetchCalls.length = 0;
+  const gamesHandler = fetchHandler;
+  let gamesBudgetFirst = true;
+  fetchHandler = function (options) {
+    if (gamesBudgetFirst) {
+      gamesBudgetFirst = false;
+      vm._cycleStart = new Date().getTime() - 20000;
+    }
+    gamesHandler(options);
+  };
+  vm.onRefresh();
+  eq(fetchCalls.length, 1, '分类页单轮预算耗尽仅抓 1 个源');
+  eq(vm._fetching, false, '分类页预算截断后收尾');
+  check(vm._errCount > 0 && vm.rows.length > 0 && !vm.rows[0].isEmptyRow, '分类页预算截断记部分失败并保留已到数据');
+  fetchHandler = gamesHandler;
   // 空态与错误态
   fetchHandler = function (options) { options.fail('network', 1); };
   vm.onRefresh();
@@ -1260,7 +1312,7 @@ function installSportsFetch() {
   vm.onInit();
   vm.onShow();
   eq(vm.ready, true, '设置页 ready');
-  eq(vm.versionText, '轻鸿体育 v1.0.1 (1001)', '设置版本文案');
+  eq(vm.versionText, '轻鸿体育 v1.1.0 (1100)', '设置版本文案');
   eq(vm.aOnColor, '#FFFFFF', '比分提醒开高亮');
   eq(vm.aOffColor, '#B3B3B8', '比分提醒关灰色');
   eq(vm.kOnColor, '#FFFFFF', '屏幕常亮开高亮');

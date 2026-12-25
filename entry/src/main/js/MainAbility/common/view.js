@@ -63,18 +63,7 @@ function sortForDisplay(events) {
   post.sort(function (a, b) {
     return (b && b.ts ? b.ts : 0) - (a && a.ts ? a.ts : 0);
   });
-  var out = [];
-  var k;
-  for (k = 0; k < live.length; k += 1) {
-    out.push(live[k]);
-  }
-  for (k = 0; k < pre.length; k += 1) {
-    out.push(pre[k]);
-  }
-  for (k = 0; k < post.length; k += 1) {
-    out.push(post[k]);
-  }
-  return out;
+  return live.concat(pre, post);
 }
 
 function isEventFollowed(ev, followedEvents) {

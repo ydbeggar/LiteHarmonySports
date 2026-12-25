@@ -2,6 +2,8 @@
  * 分类赛程页控制器（FIT / ROUND 共用）：
  * 运动类型 tab（全部/足球/篮球/网球/赛车/橄榄球）+ 日期分页（-7..+7 天）；
  * 按当前 tab 抓取对应数据源，渐进渲染；旧请求回调通过 generation 忽略。
+ * 低 fetch 性能优化：单轮总预算 20s（超出即收尾，已到数据照常展示）；切换 tab/日期
+ * 时取消旧请求，避免弱网下多个请求排队堵住新数据。
  */
 import Net from './net.js';
 import Sports from './sports_feed.js';
@@ -15,6 +17,11 @@ import Gesture from './gesture.js';
 import Fmt from './fmt.js';
 
 var RANGE = 7;
+var CYCLE_BUDGET = 20000;
+
+function nowMs() {
+  return new Date().getTime();
+}
 
 function tabIndexById(id) {
   for (var i = 0; i < Sports.TABS.length; i += 1) {
@@ -68,9 +75,9 @@ export default {
     this._srcIndex = 0;
     this._completed = 0;
     this._errCount = 0;
-    this._fetchedAny = false;
     this._gen = 0;
     this._loadTimer = 0;
+    this._cycleStart = 0;
 
     Layout.init(function () {
       that._layoutReady = true;
@@ -174,17 +181,18 @@ export default {
     }
     this._dateKey = Fmt.addDays(today, this._offset);
     this._isToday = this._offset === 0;
+    var tab = Sports.TABS[this._tabIndex] || Sports.TABS[0];
+    this._tabId = tab.id;
+    this._sources = tab.sources || [];
     this._gen += 1;
     var gen = this._gen;
-    this._fetching = true;
+    Net.cancel();
     this._errCount = 0;
     this._completed = 0;
     this._srcIndex = 0;
     this._events = [];
-    this._fetchedAny = false;
-    var tab = Sports.TABS[this._tabIndex] || Sports.TABS[0];
-    this._tabId = tab.id;
-    this._sources = tab.sources || [];
+    this._fetching = true;
+    this._cycleStart = nowMs();
     this.updateHeader();
     this.updateList();
     this.nextSource(gen);
@@ -199,6 +207,13 @@ export default {
       this.finish();
       return;
     }
+    var left = CYCLE_BUDGET - (nowMs() - this._cycleStart);
+    if (left < 1500) {
+      var rest = this._sources.length - this._srcIndex;
+      this._errCount += rest;
+      this.finish();
+      return;
+    }
     var key = this._sources[this._srcIndex];
     this._srcIndex += 1;
     Sports.fetchSource(key, this._dateKey, this._isToday, function (res, err) {
@@ -209,7 +224,6 @@ export default {
       if (err || !res) {
         that._errCount += 1;
       } else {
-        that._fetchedAny = true;
         var list = res.events || [];
         for (var i = 0; i < list.length; i += 1) {
           that._events.push(list[i]);
@@ -218,7 +232,7 @@ export default {
       that.updateHeader();
       that.updateList();
       that.nextSource(gen);
-    });
+    }, left);
   },
 
   finish() {

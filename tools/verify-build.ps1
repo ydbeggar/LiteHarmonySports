@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   构建后检查轻鸿体育 HAP：BIN-only、10 页 FIT/ROUND 双形态页面齐全、单页 JS 严格小于 48KB、Lite 兼容性。
 .DESCRIPTION
@@ -82,8 +82,10 @@ try {
     $expectBundle = 'com.liteharmony.sports'
     if ($cfg.app.bundleName -ne $expectBundle) { Write-Host "bundleName 异常：$($cfg.app.bundleName)" -ForegroundColor Red; $fail += 1 }
     if ($cfg.module.package -ne $expectBundle) { Write-Host "module.package 异常：$($cfg.module.package)" -ForegroundColor Red; $fail += 1 }
-    if ($cfg.app.version.name -ne '1.0.1') { Write-Host "versionName 异常：$($cfg.app.version.name)" -ForegroundColor Red; $fail += 1 }
-    if ([int]$cfg.app.version.code -ne 1001) { Write-Host "versionCode 异常：$($cfg.app.version.code)" -ForegroundColor Red; $fail += 1 }
+    if ($cfg.app.version.name -ne '1.1.0') { Write-Host "versionName 异常：$($cfg.app.version.name)" -ForegroundColor Red; $fail += 1 }
+    if ([int]$cfg.app.version.code -ne 1100) { Write-Host "versionCode 异常：$($cfg.app.version.code)" -ForegroundColor Red; $fail += 1 }
+    if ([int]$cfg.app.apiVersion.compatible -ne 40000010) { Write-Host "API compatible 异常：$($cfg.app.apiVersion.compatible)" -ForegroundColor Red; $fail += 1 }
+    if ([int]$cfg.app.apiVersion.target -ne 40000010) { Write-Host "API target 异常：$($cfg.app.apiVersion.target)" -ForegroundColor Red; $fail += 1 }
     $distro = @($cfg.module.distroFilter)
     $shapes = @()
     foreach ($d in $distro) {

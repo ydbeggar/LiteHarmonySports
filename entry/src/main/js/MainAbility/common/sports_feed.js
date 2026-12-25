@@ -4,16 +4,16 @@
 import Q from './sports_qq.js';
 import E from './sports_espn.js';
 
-function fetchSource(key, dateKey, isToday, done) {
+function fetchSource(key, dateKey, isToday, done, timeoutMs) {
   var def = Q.SOURCES[key];
   if (!def) {
     done(null, 'source');
     return false;
   }
   if (def.type === 'qq') {
-    return Q.fetchQQList(key, dateKey, done);
+    return Q.fetchQQList(key, dateKey, done, timeoutMs);
   }
-  return E.fetchEspnSource(key, dateKey, isToday, done);
+  return E.fetchEspnSource(key, dateKey, isToday, done, timeoutMs);
 }
 
 export default {

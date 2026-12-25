@@ -2,7 +2,9 @@
  * 首页控制器（FIT 408×480 与 GT 466×466 共用）：
  * - 今日关注动态置顶 + 今日赛事列表；关注的主队/赛事优先进入关注动态；
  * - 抓取顺序：关注对象所属数据源优先，其次英超 / NBA / CBA；
- * - 前台每 60 秒刷新；关注赛事比分变化时弹出自绘「比分提醒」。
+ * - 低 fetch 性能优化：单轮抓取总预算 15s（超出即收尾并保留已到数据）；轮询按赛事状态
+ *   自适应（有直播 60s，其余 180s）；
+ * - 关注赛事比分变化时弹出自绘「比分提醒」。
  */
 import Net from './net.js';
 import Sports from './sports_feed.js';
@@ -14,7 +16,13 @@ import Crown from './crown.js';
 import Screen from './screen.js';
 import Fmt from './fmt.js';
 
-var REFRESH_MS = 60000;
+var CYCLE_BUDGET = 15000;
+var LIVE_MS = 60000;
+var IDLE_MS = 180000;
+
+function nowMs() {
+  return new Date().getTime();
+}
 
 function dayLabel(key) {
   var d = Fmt.dateFromKey(key);
@@ -88,6 +96,7 @@ export default {
     this._lastUpdate = '';
     this._refreshTimer = 0;
     this._alertTimer = 0;
+    this._cycleStart = 0;
     this._baseTitle = dayLabel(this._dateKey);
 
     Layout.init(function () {
@@ -116,7 +125,6 @@ export default {
     this._active = true;
     this._closed = false;
     if (this._shownOnce && this._begun && this.ready) {
-      this.startAuto();
       this.refreshCycle(false);
       this.applyCrown();
     }
@@ -143,7 +151,7 @@ export default {
 
   clearTimers() {
     if (this._refreshTimer) {
-      clearInterval(this._refreshTimer);
+      clearTimeout(this._refreshTimer);
       this._refreshTimer = 0;
     }
     if (this._alertTimer) {
@@ -160,20 +168,28 @@ export default {
     Screen.apply(this._settings.keepOn === true);
     this._baseTitle = dayLabel(this._dateKey);
     this.refreshCycle(true);
-    this.startAuto();
     this.applyCrown();
   },
 
   startAuto() {
     var that = this;
-    if (this._refreshTimer) {
-      clearInterval(this._refreshTimer);
+    var wait = IDLE_MS;
+    for (var i = 0; i < this._events.length; i += 1) {
+      if (this._events[i] && this._events[i].status === 'live') {
+        wait = LIVE_MS;
+        break;
+      }
     }
-    this._refreshTimer = setInterval(function () {
+    if (this._refreshTimer) {
+      clearTimeout(this._refreshTimer);
+    }
+    this._refreshTimer = setTimeout(function () {
+      that._refreshTimer = 0;
       if (that._active && !that._closed && !that._fetching) {
         that.refreshCycle(false);
       }
-    }, REFRESH_MS);
+    }, wait);
+    return wait;
   },
 
   applyCrown() {
@@ -211,6 +227,7 @@ export default {
     }
     this._gen += 1;
     var gen = this._gen;
+    this._cycleStart = nowMs();
     this._fetching = true;
     this._firstCycle = !!isFirst;
     this._sources = this.buildSources();
@@ -232,6 +249,12 @@ export default {
       return;
     }
     if (this._srcIndex >= this._sources.length) {
+      this.finishCycle(gen);
+      return;
+    }
+    var left = CYCLE_BUDGET - (nowMs() - this._cycleStart);
+    if (left < 1500) {
+      this._errCount += this._sources.length - this._srcIndex;
       this.finishCycle(gen);
       return;
     }
@@ -259,7 +282,7 @@ export default {
       }
       that.updateView();
       that.nextSource(gen);
-    });
+    }, left);
   },
 
   finishCycle(gen) {
@@ -307,6 +330,7 @@ export default {
       this.showAlert(changedText);
     }
     this.applyCrown();
+    this.startAuto();
   },
 
   showAlert(text) {

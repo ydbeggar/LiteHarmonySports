@@ -23,7 +23,7 @@ export default {
     kOnColor: '#B3B3B8',
     kOffBg: OFF_BG,
     kOffColor: '#B3B3B8',
-    versionText: '轻鸿体育 v1.0.1 (1001)'
+    versionText: '轻鸿体育 v1.1.0 (1100)'
   },
 
   onInit() {

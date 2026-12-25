@@ -1,9 +1,9 @@
-# 签名与安装说明（轻鸿体育 v1.0.0）
+# 签名与安装说明（轻鸿体育 v1.1.0）
 
 交付包为**未签名**产物：
 
-- `轻鸿体育-v1.0.0-unsigned-final.app` — 推荐，直接交给自行签名工具；
-- `轻鸿体育-v1.0.0-unsigned-final.hap` — 单 HAP（BIN-only，Lite bin 结构）。
+- `轻鸿体育-v1.1.0-unsigned-final.app` — 推荐，直接交给自行签名工具；
+- `轻鸿体育-v1.1.0-unsigned-final.hap` — 单 HAP（BIN-only，Lite bin 结构）。
 
 ## 1. 基本信息（签名/安装核对用）
 
@@ -11,10 +11,10 @@
 | --- | --- |
 | bundleName | `com.liteharmony.sports` |
 | vendor | `liteharmony` |
-| versionName / versionCode | `1.0.0` / `1000` |
+| versionName / versionCode | `1.1.0` / `1100` |
 | 设备类型 | `liteWearable` |
 | 屏形态过滤（distroFilter） | `rect` 408*480；`circle` 466*466 |
-| API 基线 | 12（compatible/target） |
+| API 基线 | **10**（compatible/target = `4.0.0(10)` / `40000010`） |
 | 入口 Ability | `MainAbility`（`.MainAbility`） |
 
 包名与「轻鸿股票」（`com.liteharmony.stocks`）、「轻鸿浏览器」（`com.example.litewearbrowser`）均不冲突，可与它们同时安装；如手表上装有其他来源的同包名旧包，请先卸载。
@@ -38,10 +38,10 @@
 tools\build.cmd
 ```
 
-全流程包含：smoke 600 项断言 → release 构建 → 10 页 JS < 48KB 且 10/10 `.bc` 生成 → BIN-only 打包 → verify-build。若修改源码后出现 `.bc` 转换 `ERR_OUT_OF_MEMORY`，请阅读 `AGENTS.md`「关键约束」第 3/4 条（jerry-snapshot 字节码预算临界），不要盲目继续删代码。
+全流程包含：smoke 639 项断言 → release 构建 → 10 页 JS < 48KB 且 10/10 `.bc` 生成 → BIN-only 打包 → verify-build。若修改源码后出现 `.bc` 转换 `ERR_OUT_OF_MEMORY`，请阅读 `AGENTS.md`「关键约束」第 3/4 条（jerry-snapshot 字节码预算临界），不要盲目继续删代码。
 
 ## 5. 常见问题
 
-- **安装失败**：确认签名包由本版 `.app` 生成、versionCode 为 1000；若手表已有同包名旧包先卸载。
+- **安装失败**：确认签名包由本版 `.app` 生成、versionCode 为 1100；若手表已有同包名旧包先卸载。
 - **打开后黑屏**：多为页面 JS 触发 Lite 引擎限制（如混入正则字面量），运行 `node tools/smoke.js` 与 `tools\verify-build.ps1` 可定位；本交付包已通过 Lite 兼容扫描与模拟器抓帧。
 - **无数据**：检查手表网络；腾讯赛程接口需要 `Referer: https://sports.qq.com/`（应用内已带）；ESPN 在部分网络环境可能不可达，此时网球/F1 为空但足球篮球不受影响。
